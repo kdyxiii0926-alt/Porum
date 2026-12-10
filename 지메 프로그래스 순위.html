@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지메 프로그래스 순위</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f8;--card:#fff;--tx:#1a1a1f;--mu:#6b6b78;--ac:#7c3aed;--bd:#e3e3ea;--dg:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f14;--card:#1a1a22;--tx:#f0f0f5;--mu:#9a9aa8;--ac:#a78bfa;--bd:#2c2c38;--dg:#f87171}}
+:root[data-theme="dark"]{--bg:#0f0f14;--card:#1a1a22;--tx:#f0f0f5;--mu:#9a9aa8;--ac:#a78bfa;--bd:#2c2c38;--dg:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:16px}
+#panel{max-width:760px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;background:var(--ac);color:#fff;padding:3px 8px;border-radius:99px}
+input,select,button{font:inherit;color:var(--tx)}
+input{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+button{border:0;border-radius:10px;padding:9px 14px;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:transparent;color:var(--mu);border:1px solid var(--bd)}
+button.d{background:var(--dg)}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start}
+.two.one{grid-template-columns:1fr}
+.lcol{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.lrow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;cursor:pointer}
+.lrow.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.th{width:80px;height:45px;border-radius:8px;background:var(--bd);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none;color:var(--mu);font-weight:700}
+.th img{width:100%;height:100%;object-fit:cover}
+.th.big{width:100%;height:auto;aspect-ratio:16/9;margin-bottom:10px;font-size:40px}
+.dt{position:sticky;top:12px;margin-top:10px}
+@media(max-width:800px){.two{grid-template-columns:1fr}.dt{order:-1;position:static}}
+.av{width:44px;height:44px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;font-weight:700}.av img{width:100%;height:100%;object-fit:cover}
+.rk{font-size:20px;font-weight:700;min-width:44px;text-align:center;color:var(--ac)}
+.in{flex:1;min-width:0}
+.nm{font-weight:600;overflow-wrap:anywhere}
+.sb{font-size:13px;color:var(--mu);margin-top:2px;overflow-wrap:anywhere}
+.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.act a{background:var(--ac);color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.panel h2{font-size:16px;margin:0 0 10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g2 .f{grid-column:1/-1}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
+.empty,.note{color:var(--mu);text-align:center;padding:24px 8px;font-size:14px}
+.note{padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1 id="title">지메 프로그래스 순위</h1><div style="display:flex;gap:6px;align-items:center"><span class="badge" id="adm" hidden>관리자</span><button class="g" id="admBtn" hidden>관리자 모드</button><button id="expBtn" hidden>저장(내보내기)</button></div></header>
+<input id="q" placeholder="맵 이름, 제작자, 플레이어 검색">
+<div style="display:flex;gap:8px;margin:10px 0"><button id="t1">맵 순위</button><button id="t2" class="g">플레이어 순위</button></div>
+<div id="panel" hidden></div>
+<div id="list"></div>
+<div class="note" id="status">불러오는 중…</div>
+</div>
+<script id="seed" type="application/json">{"levels": {"lmxhcmogxa9t": {"creator": "Woogi", "id_code": "", "minPercent": 100, "name": "Retention 100% (Mobile)", "rank": 1, "verifier": "임도윤", "video": ""}, "lmxhcqezvybg": {"creator": "", "id_code": "", "minPercent": 100, "name": "Tung tung sahurcles 100%", "rank": 3, "verifier": "김도윤", "video": ""}, "lmxhd00utue7": {"creator": "Riot", "id_code": "", "minPercent": 100, "name": "Bloodbath 41-100", "rank": 4, "verifier": "김도윤", "video": ""}, "lmxhdfqcx00n": {"creator": "", "id_code": "", "minPercent": 100, "name": "JeonGi 100%", "rank": 5, "verifier": "김도윤", "video": ""}, "lmxhdii6zhj6": {"creator": "Riot", "id_code": "", "minPercent": 100, "name": "ICDX 100% (Mobile)", "rank": 6, "verifier": "임도윤", "video": ""}, "lmxhdjigjfw3": {"creator": "Somie", "id_code": "", "minPercent": 100, "name": "Click between worlds 100%", "rank": 8, "verifier": "김도윤", "video": ""}, "lmxhdk2e0r8t": {"creator": "Riot", "id_code": "", "minPercent": 100, "name": "ICDX 100%", "rank": 9, "verifier": "김도윤", "video": ""}, "lmxhdlmwrfkp": {"creator": "", "id_code": "", "minPercent": 100, "name": "Invisible Deadlocked 100% (mobile)", "rank": 11, "verifier": "임도윤", "video": ""}, "lmxhdn3mohds": {"creator": "", "id_code": "", "minPercent": 100, "name": "Es dilar nos 100% (mobile)", "rank": 10, "verifier": "임도윤", "video": ""}, "lmxhdq38nc8u": {"creator": "", "id_code": "", "minPercent": 100, "name": "8o 100%", "rank": 13, "verifier": "김도윤", "video": ""}, "lmxhdqyb8ryv": {"creator": "", "id_code": "", "minPercent": 100, "name": "Supersonic 100%", "rank": 14, "verifier": "김도윤", "video": ""}, "lmxhdrk8mjpf": {"creator": "", "id_code": "", "minPercent": 100, "name": "Allegiance 78%", "rank": 7, "verifier": "김도윤", "video": ""}, "lmxhdsp9o1ux": {"creator": "", "id_code": "", "minPercent": 100, "name": "It back 84%", "rank": 15, "verifier": "김도윤", "video": ""}, "lmxhdtvn0n1i": {"creator": "", "id_code": "", "minPercent": 100, "name": "Melody of Violins 100%(mobile)", "rank": 16, "verifier": "임도윤", "video": ""}, "lmxhdveruzwb": {"creator": "", "id_code": "", "minPercent": 100, "name": "Windy landscape", "rank": 17, "verifier": "김도윤", "video": ""}, "lmxhdwapgv2p": {"creator": "", "id_code": "", "minPercent": 100, "name": "Sonic wave universe 100% (mobile)", "rank": 18, "verifier": "임도윤", "video": ""}, "lmxhdwzk3ae1": {"creator": "", "id_code": "", "minPercent": 100, "name": "Sonic wave universe 100%", "rank": 19, "verifier": "김도윤 김범준", "video": ""}, "lmxhdxwedjn6": {"creator": "", "id_code": "", "minPercent": 100, "name": "Game time 100%", "rank": 20, "verifier": "김도윤", "video": ""}, "lmxhdz9vyl1d": {"creator": "", "id_code": "", "minPercent": 100, "name": "Death note 100%", "rank": 21, "verifier": "김도윤", "video": ""}, "lmxhe043d60z": {"creator": "", "id_code": "", "minPercent": 100, "name": "Nine circles 100% (mobile)", "rank": 23, "verifier": "임도윤 김도윤 김범준", "video": ""}, "lmxhfudq36og": {"creator": "", "id_code": "", "minPercent": 100, "name": "Jawbreaker 100% (mobile)", "rank": 26, "verifier": "임도윤 김도윤", "video": ""}, "lmxhfuyk56mh": {"creator": "", "id_code": "", "minPercent": 100, "name": "Jawbreaker 100%", "rank": 28, "verifier": "김범준", "video": ""}, "lmxhfz8hnaiw": {"creator": "", "id_code": "", "minPercent": 100, "name": "Heavens door 4runs", "rank": 12, "verifier": "임도윤", "video": ""}, "lmxhg26rihnt": {"creator": "", "id_code": "", "minPercent": 100, "name": "샤워중 B 100% (mobile)", "rank": 25, "verifier": "김도윤", "video": ""}, "lmxhi8uue6oe": {"creator": "", "id_code": "", "minPercent": 100, "name": "Retention 97% (mobile)", "rank": 2, "verifier": "임도윤", "video": ""}, "lmxhih95qv7p": {"creator": "", "id_code": "", "minPercent": 0, "name": "Death note 74%", "rank": 22, "verifier": "김범준", "video": ""}, "lmxhiktiwvnu": {"creator": "", "id_code": "", "minPercent": 100, "name": "Teng teng sehor 100%", "rank": 29, "verifier": "김도윤", "video": ""}, "lmxhilxaw8j0": {"creator": "", "id_code": "", "minPercent": 100, "name": "The cavernus 100% (mobile)", "rank": 24, "verifier": "임도윤", "video": ""}, "lmxhin6wswpk": {"creator": "", "id_code": "", "minPercent": 100, "name": "스켈레탈 100% (mobile)", "rank": 30, "verifier": "임도윤 김도윤 김범준", "video": ""}, "lmxhipgxb7fz": {"creator": "", "id_code": "", "minPercent": 100, "name": "Megalovania 100% (mobile)", "rank": 27, "verifier": "임도윤 김도윤", "video": ""}}, "records": {"rmxhg05zqkbf": {"levelId": "lmxhcmogxa9t", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796900233814, "video": ""}, "rmxhg0exbf4e": {"levelId": "lmxhcqezvybg", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796900245392, "video": ""}, "rmxhg0m7ptfn": {"levelId": "lmxhd00utue7", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796900254837, "video": ""}, "rmxhg0sp2hv2": {"levelId": "lmxhdfqcx00n", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796900263238, "video": ""}, "rmxhg0yeb19f": {"levelId": "lmxhdii6zhj6", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796900270627, "video": ""}, "rmxhg15kd62z": {"levelId": "lmxhdrk8mjpf", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796900279917, "video": ""}, "rmxhg2j4bpmb": {"levelId": "lmxhdjigjfw3", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796900344140, "video": ""}, "rmxhi6lg4juc": {"levelId": "lmxhdk2e0r8t", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796903893013, "video": ""}, "rmxhi6sj2d32": {"levelId": "lmxhdn3mohds", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796903902190, "video": ""}, "rmxhi704ug5i": {"levelId": "lmxhdlmwrfkp", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796903912046, "video": ""}, "rmxhi75i0c2p": {"levelId": "lmxhfz8hnaiw", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796903919001, "video": ""}, "rmxhi7pdgh4s": {"levelId": "lmxhdq38nc8u", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796903944756, "video": ""}, "rmxhi7vy9uxj": {"levelId": "lmxhdqyb8ryv", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796903953281, "video": ""}, "rmxhi83i3djs": {"levelId": "lmxhdsp9o1ux", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796903963067, "video": ""}, "rmxhi9107h01": {"levelId": "lmxhi8uue6oe", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904006487, "video": ""}, "rmxhia9fuy4h": {"levelId": "lmxhfuyk56mh", "note": "", "percent": 100, "photo": "", "player": "김범준", "t": 1796904064074, "video": ""}, "rmxhiaf06i3a": {"levelId": "lmxhfudq36og", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904071286, "video": ""}, "rmxhiar26ivq": {"levelId": "lmxhg26rihnt", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904086910, "video": ""}, "rmxhiaxf8u02": {"levelId": "lmxhe043d60z", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904095156, "video": ""}, "rmxhib3zntlc": {"levelId": "lmxhe043d60z", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904103667, "video": ""}, "rmxhib8w1cbi": {"levelId": "lmxhe043d60z", "note": "", "percent": 100, "photo": "", "player": "김범준", "t": 1796904110017, "video": ""}, "rmxhibfsqimb": {"levelId": "lmxhdz9vyl1d", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904118970, "video": ""}, "rmxhibqo8lb2": {"levelId": "lmxhdxwedjn6", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904133064, "video": ""}, "rmxhibwngxy0": {"levelId": "lmxhdwzk3ae1", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904140812, "video": ""}, "rmxhic2egc04": {"levelId": "lmxhdwapgv2p", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904148264, "video": ""}, "rmxhicakbl47": {"levelId": "lmxhdwzk3ae1", "note": "", "percent": 100, "photo": "", "player": "김범준", "t": 1796904158844, "video": ""}, "rmxhidaq3ax5": {"levelId": "lmxhdtvn0n1i", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904205707, "video": ""}, "rmxhidicfpdj": {"levelId": "lmxhdveruzwb", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904215583, "video": ""}, "rmxhihfkunqk": {"levelId": "lmxhih95qv7p", "note": "", "percent": 100, "photo": "", "player": "김범준", "t": 1796904398622, "video": ""}, "rmxhiiojwlh0": {"levelId": "lmxhfuyk56mh", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904456909, "video": ""}, "rmxhikze96k0": {"levelId": "lmxhiktiwvnu", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904564273, "video": ""}, "rmxhim4ovp46": {"levelId": "lmxhilxaw8j0", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904617791, "video": ""}, "rmxhincb81z9": {"levelId": "lmxhin6wswpk", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904674325, "video": ""}, "rmxhinktldlt": {"levelId": "lmxhin6wswpk", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904685354, "video": ""}, "rmxhinrmymf3": {"levelId": "lmxhin6wswpk", "note": "", "percent": 100, "photo": "", "player": "김범준", "t": 1796904694186, "video": ""}, "rmxhipnj14hq": {"levelId": "lmxhipgxb7fz", "note": "", "percent": 100, "photo": "", "player": "임도윤", "t": 1796904782173, "video": ""}, "rmxhipvqcy2a": {"levelId": "lmxhipgxb7fz", "note": "", "percent": 100, "photo": "", "player": "김도윤", "t": 1796904792804, "video": ""}}, "config": {}}</script>
+<script>
+const SEED=JSON.parse(document.getElementById("seed").textContent);
+const blobUrl=id=>String(id).startsWith("data:")?id:"/_blob/"+id;
+function imgData(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=480,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.8))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+const gmApi={use:async n=>n==="assets"?{upload:async f=>({id:await imgData(f)})}:null};
+let ADM=false;try{ADM=localStorage.getItem("gm-admin")==="1"}catch(e){}
+let store=SEED;
+if(ADM){try{const sv=localStorage.getItem("gm-data");if(sv)store=JSON.parse(sv)}catch(e){}}
+store.levels=store.levels||{};store.records=store.records||{};store.config=store.config||{};
+const listeners={};
+const notify=c=>(listeners[c]||[]).forEach(f=>f());
+function persist(){try{localStorage.setItem("gm-data",JSON.stringify(store))}catch(e){alert2("브라우저 저장 공간이 부족해요. 지금 내보내기 해주세요")}}
+const dbImpl={
+  collection(c){return{onSnapshot(cb){const f=()=>cb({docs:Object.entries(store[c]).map(([id,d])=>({id,data:()=>d}))});(listeners[c]=listeners[c]||[]).push(f);f()}}},
+  doc(p){const [c,id]=p.split("/");return{
+    async set(d){store[c][id]=d;persist();notify(c)},
+    async update(d){store[c][id]={...store[c][id],...d};persist();notify(c)},
+    async delete(){delete store[c][id];persist();notify(c)},
+    onSnapshot(cb){const f=()=>cb({exists:!!store[c][id],data:()=>store[c][id]});(listeners[c]=listeners[c]||[]).push(f);f()}}}
+};
+function exportSite(){
+  const c=document.documentElement.cloneNode(true);
+  c.querySelector("#list").textContent="";
+  const p=c.querySelector("#panel");p.textContent="";p.hidden=true;
+  c.querySelector("#seed").textContent=JSON.stringify(store).replace(/</g,"\\u003c");
+  c.querySelector("#adm").hidden=true;
+  const ab=c.querySelector("#admBtn");ab.hidden=true;ab.textContent="관리자 모드";
+  c.querySelector("#expBtn").hidden=true;
+  const html="<!DOCTYPE html>\n"+c.outerHTML;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="index.html";document.body.appendChild(a);a.click();a.remove();
+  alert2("index.html을 내려받았어요. 이 파일을 호스팅에 다시 올리면 모두에게 반영돼요.");
+}
+let db=null,levels=[],records=[],tab="levels",isAdmin=false,editId=null,openSet=new Set(),selId=null,openP=null,recMode=false,presetLevel=null,siteTitle="지메 프로그래스 순위";
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"";
+
+function thumbEl(l){const d=el("div","th");if(l.thumb){const i=document.createElement("img");i.src=blobUrl(l.thumb);i.alt="";d.appendChild(i)}else d.textContent=l.rank;return d}
+function detail(){
+  const d=el("div","panel dt");
+  const l=levels.find(x=>x.id===selId);
+  if(!l){d.appendChild(el("div","empty","맵을 선택하세요"));return d}
+  const big=thumbEl(l);big.className="th big";d.appendChild(big);
+  d.appendChild(el("h2",null,"#"+l.rank+" – "+l.name));
+  d.appendChild(el("div","sb","제작자: "+(l.creator||"-")+" · 첫 클리어: "+(l.verifier||"-")+(l.id_code?" · ID "+l.id_code:"")));
+  d.appendChild(el("div","sb",pts(l.rank)+"점"+(l.minPercent?" · 프로그래스 최소 "+l.minPercent+"%":"")));
+  const bar=el("div","act");bar.style.cssText="justify-content:flex-start;margin-top:10px";
+  const u=safeUrl(l.video);
+  if(u){const x=el("a",null,"영상 보기");x.href=u;x.target="_blank";x.rel="noopener";bar.appendChild(x)}
+  if(isAdmin){
+    const e=el("button","g","맵 수정");e.onclick=()=>{editId=l.id;panel();scrollTo(0,0)};bar.appendChild(e);
+    const ad=el("button",null,"+ 기록 추가");ad.onclick=()=>{editId=null;presetLevel=l.id;recMode=true;panel();scrollTo(0,0)};bar.appendChild(ad);
+  }
+  d.appendChild(bar);
+  const recs=records.filter(x=>x.levelId===l.id).sort((a,b)=>b.percent-a.percent||(a.t||0)-(b.t||0));
+  const hd=el("h2",null,"기록 ("+recs.length+")");hd.style.marginTop="16px";d.appendChild(hd);
+  if(!recs.length)d.appendChild(el("div","sb","아직 기록이 없습니다"));
+  let last="";
+  recs.forEach(x=>{
+    const kk=x.percent>=100?"클리어 기록":"프로그래스 기록";
+    if(kk!==last){last=kk;const hh=el("div","sb",kk);hh.style.cssText="font-weight:700;margin-top:8px";d.appendChild(hh)}
+    const rr=el("div");rr.style.cssText="display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--bd)";
+    rr.appendChild(avatar(x));
+    const t=el("div","in");t.appendChild(el("div","nm",x.player));
+    t.appendChild(el("div","sb",(x.percent>=100?"클리어":x.percent+"%")+(x.note?" · "+x.note:"")));
+    rr.appendChild(t);
+    const u2=safeUrl(x.video);
+    if(u2){const v=el("a",null,"영상");v.href=u2;v.target="_blank";v.rel="noopener";v.style.cssText="background:var(--ac);color:#fff;text-decoration:none;padding:6px 10px;border-radius:10px;font-size:13px";rr.appendChild(v)}
+    if(isAdmin){const e2=el("button","g","수정");e2.onclick=()=>{editId=x.id;presetLevel=null;recMode=true;panel();scrollTo(0,0)};rr.appendChild(e2)}
+    d.appendChild(rr);
+  });
+  return d;
+}
+function render(){
+  if(tab==="records")return renderPlayers();
+  const q=$("#q").value.trim().toLowerCase();
+  const box=$("#list");box.textContent="";
+  const arr=levels.filter(l=>!q||(l.name+" "+(l.creator||"")+" "+(l.verifier||"")).toLowerCase().includes(q));
+  if(selId&&!levels.find(l=>l.id===selId))selId=null;
+  if(selId===null&&levels.length)selId=levels[0].id;
+  const wrap=el("div","two"+(selId?"":" one")),left=el("div","lcol");
+  if(!arr.length)left.appendChild(el("div","empty",levels.length?"검색 결과가 없습니다":"아직 등록된 맵이 없습니다"));
+  arr.forEach(l=>{
+    const r=el("div","lrow"+(l.id===selId?" sel":""));
+    r.appendChild(thumbEl(l));
+    const t=el("div","in");
+    t.appendChild(el("div","nm","#"+l.rank+" - "+l.name));
+    t.appendChild(el("div","sb",(l.creator||"-")+" · "+pts(l.rank)+"점"));
+    r.appendChild(t);
+    r.dataset.id=l.id;
+    const cn=[];records.filter(x=>x.levelId===l.id&&x.percent>=100).sort((a,b)=>(a.t||0)-(b.t||0)).forEach(x=>{if(!cn.includes(x.player))cn.push(x.player)});
+    const ctxt=cn.length?"클리어: "+cn.slice(0,2).join(", ")+(cn.length>2?" +"+(cn.length-2):""):(l.verifier?"클리어: "+l.verifier:"클리어: -");
+    const cd=el("div","sb",ctxt);cd.style.cssText="text-align:right;max-width:38%;flex:none;font-weight:600";
+    r.appendChild(cd);
+    r.onclick=()=>{
+      const top=r.getBoundingClientRect().top;
+      selId=selId===l.id?"":l.id;render();
+      const nr=document.querySelector('[data-id="'+l.id+'"]');if(nr)scrollBy(0,nr.getBoundingClientRect().top-top);
+    };
+    left.appendChild(r);
+    if(innerWidth<=800&&l.id===selId){const dd=detail();dd.className="panel";left.appendChild(dd)}
+  });
+  wrap.appendChild(left);if(selId&&innerWidth>800)wrap.appendChild(detail());
+  box.appendChild(wrap);
+}
+function renderOldLevels(){
+  const q=$("#q").value.trim().toLowerCase();
+  const box=$("#list");box.textContent="";
+  const arr=levels.filter(l=>!q||(l.name+" "+(l.creator||"")+" "+(l.verifier||"")).toLowerCase().includes(q));
+  if(!arr.length){box.appendChild(el("div","empty",levels.length?"검색 결과가 없습니다":"아직 등록된 맵이 없습니다"));}
+  arr.forEach(l=>{
+    const r=el("div","row");
+    r.appendChild(el("div","rk","#"+l.rank));
+    const i=el("div","in");
+    i.appendChild(el("div","nm",l.name));
+    i.appendChild(el("div","sb",pts(l.rank)+"점 · 제작자: "+(l.creator||"-")+" · 클리어: "+(l.verifier||"-")+(l.id_code?" · ID "+l.id_code:"")));
+    r.appendChild(i);
+    const a=el("div","act");
+    const u=safeUrl(l.video);
+    if(u){const x=el("a",null,"영상");x.href=u;x.target="_blank";x.rel="noopener";a.appendChild(x)}
+    if(isAdmin){
+      const e=el("button","g","수정");e.onclick=()=>{editId=l.id;panel();scrollTo(0,0)};
+      a.appendChild(e);
+    }
+    r.appendChild(a);box.appendChild(r);
+    const recs=records.filter(x=>x.levelId===l.id).sort((a,b)=>b.percent-a.percent||(a.t||0)-(b.t||0));
+    const tg=el("button","g","기록 "+recs.length+(openSet.has(l.id)?" ▲":" ▼"));
+    tg.onclick=()=>{openSet.has(l.id)?openSet.delete(l.id):openSet.add(l.id);render()};
+    a.insertBefore(tg,a.firstChild);
+    if(openSet.has(l.id)){
+      const d=el("div","panel");d.style.margin="4px 0 0";
+      if(l.minPercent)d.appendChild(el("div","sb","프로그래스 최소 "+l.minPercent+"%"));
+      if(!recs.length)d.appendChild(el("div","sb","아직 기록이 없습니다"));
+      let last="";
+      recs.forEach(x=>{
+        const kk=x.percent>=100?"클리어 기록":"프로그래스 기록";
+        if(kk!==last){last=kk;const hh=el("div","sb",kk);hh.style.cssText="font-weight:700;margin-top:8px";d.appendChild(hh)}
+        const rr=el("div");rr.style.cssText="display:flex;gap:10px;align-items:center;padding:6px 0";
+        rr.appendChild(avatar(x));
+        const t=el("div","in");t.appendChild(el("div","nm",x.player));
+        t.appendChild(el("div","sb",(x.percent>=100?"클리어":x.percent+"%")+(x.note?" · "+x.note:"")));
+        rr.appendChild(t);
+        const u2=safeUrl(x.video);
+        if(u2){const v=el("a",null,"영상");v.href=u2;v.target="_blank";v.rel="noopener";v.style.cssText="background:var(--ac);color:#fff;text-decoration:none;padding:6px 10px;border-radius:10px;font-size:13px";rr.appendChild(v)}
+        if(isAdmin){const e2=el("button","g","수정");e2.onclick=()=>{editId=x.id;presetLevel=null;recMode=true;panel();scrollTo(0,0)};rr.appendChild(e2)}
+        d.appendChild(rr);
+      });
+      if(isAdmin){const ad=el("button",null,"+ 기록 추가");ad.onclick=()=>{editId=null;presetLevel=l.id;recMode=true;panel();scrollTo(0,0)};d.appendChild(ad)}
+      box.appendChild(d);
+    }
+  });
+}
+
+function panel(){
+  const p=$("#panel");p.hidden=!isAdmin;p.textContent="";
+  if(!isAdmin)return;
+  if(recMode){recMode=false;return recPanel(p)}
+  if(tab==="records"){p.hidden=true;return}
+  const cur=levels.find(l=>l.id===editId)||{};
+  const h=el("div","panel");
+  h.appendChild(el("h2",null,editId?"맵 수정":"맵 추가"));
+  const g=el("div","g2");
+  const fields=[["name","맵 이름",1],["rank","순위 (비우면 맨 아래)"],["creator","제작자"],["verifier","첫 클리어"],["id_code","레벨 ID"],["minPercent","프로그래스 최소 % (선택)"],["video","영상 링크 (https://)",1]];
+  const inp={};
+  fields.forEach(([k,lb,full])=>{
+    const w=el("div",full?"f":"");w.appendChild(el("label",null,lb));
+    const i=document.createElement("input");i.value=cur[k]??"";if(k==="rank")i.inputMode="numeric";
+    inp[k]=i;w.appendChild(i);g.appendChild(w);
+  });
+  const fiL=document.createElement("input");fiL.type="file";fiL.accept="image/*";
+  {const w=el("div","f");w.appendChild(el("label",null,"맵 사진 (선택)"+(cur.thumb?" · 현재 사진 있음, 새로 고르면 교체":"")));w.appendChild(fiL);g.appendChild(w)}
+  h.appendChild(g);
+  const b=el("div","act");b.style.marginTop="10px";
+  const save=el("button",null,editId?"저장":"추가");
+  save.onclick=async()=>{
+    const name=inp.name.value.trim();if(!name)return alert2("맵 이름을 입력하세요");
+    let rank=parseInt(inp.rank.value,10);
+    const max=levels.length+(editId?0:1);
+    if(!rank||rank<1)rank=max;if(rank>max)rank=max;
+    const data={name,creator:inp.creator.value.trim(),verifier:inp.verifier.value.trim(),id_code:inp.id_code.value.trim(),video:inp.video.value.trim(),minPercent:parseInt(inp.minPercent.value,10)||0};
+    save.disabled=true;
+    try{if(fiL.files[0]){const as=await gmApi.use("assets");if(as)data.thumb=(await as.upload(fiL.files[0])).id;else alert2("사진 업로드 권한이 없어요")}else if(cur.thumb)data.thumb=cur.thumb;await commit(editId,data,rank)}catch(e){alert2("저장 실패: "+(e.message||e))}
+    save.disabled=false;editId=null;panel();
+  };
+  b.appendChild(save);
+  if(editId){
+    const c=el("button","g","취소");c.onclick=()=>{editId=null;panel()};b.appendChild(c);
+    const d=el("button","d","삭제");
+    d.dataset.s=0;
+    d.onclick=async()=>{
+      if(d.dataset.s==="0"){d.dataset.s=1;d.textContent="한 번 더 누르면 삭제";return}
+      try{await remove(editId)}catch(e){alert2("삭제 실패")}
+      editId=null;panel();
+    };b.appendChild(d);
+  }
+  h.appendChild(b);
+  const t=el("div","sb");t.style.marginTop="12px";
+  t.appendChild(document.createTextNode("사이트 제목: "));
+  const ti=document.createElement("input");ti.value=siteTitle;ti.style.marginTop="4px";
+  const tb=el("button","g","제목 저장");tb.style.marginTop="6px";
+  tb.onclick=async()=>{try{await db.doc("config/site").set({title:ti.value.trim()||"지메 프로그래스 순위"})}catch(e){alert2("저장 실패")}};
+  t.appendChild(ti);t.appendChild(tb);h.appendChild(t);
+  p.appendChild(h);
+}
+function alert2(m){$("#status").textContent=m}
+
+async function commit(id,data,rank){
+  const sorted=levels.filter(l=>l.id!==id).sort((a,b)=>a.rank-b.rank);
+  const target=id?{id,...data}:{id:"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),...data};
+  sorted.splice(rank-1,0,target);
+  for(let i=0;i<sorted.length;i++){
+    const l=sorted[i];
+    if(l===target){const {id:_,...rest}=l;await db.doc("levels/"+l.id).set({...rest,rank:i+1})}
+    else if(l.rank!==i+1){await db.doc("levels/"+l.id).update({rank:i+1})}
+  }
+}
+async function remove(id){
+  await db.doc("levels/"+id).delete();
+  const rest=levels.filter(l=>l.id!==id).sort((a,b)=>a.rank-b.rank);
+  for(let i=0;i<rest.length;i++)if(rest[i].rank!==i+1)await db.doc("levels/"+rest[i].id).update({rank:i+1});
+}
+
+const lname=id=>(levels.find(l=>l.id===id)||{}).name||"(삭제된 맵)";
+function setTab(t){
+  tab=t;editId=null;presetLevel=null;
+  $("#t1").className=t==="levels"?"":"g";$("#t2").className=t==="records"?"":"g";
+  $("#status").textContent=t==="levels"?levels.length+"개의 맵":records.length+"개의 기록";
+  panel();render();
+}
+$("#t1").onclick=()=>setTab("levels");$("#t2").onclick=()=>setTab("records");
+function avatar(r){const d=el("div","av");if(r.photo){const i=document.createElement("img");i.src=blobUrl(r.photo);i.alt="";d.appendChild(i)}else d.textContent=(r.player||"?").slice(0,1);return d}
+const PK=[[1,1000],[7,700],[9,500],[13,300],[18,200],[27,123],[41,74],[61,30],[77,12],[150,1]];
+const pts=r=>{if(r<=1)return 1000;if(r>150)return 0;for(let i=1;i<PK.length;i++){const [x0,y0]=PK[i-1],[x1,y1]=PK[i];if(r<=x1)return Math.round((y0+(y1-y0)*(r-x0)/(x1-x0))*100)/100}return 0};
+function renderPlayers(){
+  const q=$("#q").value.trim().toLowerCase();
+  const box=$("#list");box.textContent="";
+  const best={};
+  records.forEach(r=>{const k=r.player+"|"+r.levelId;if(!best[k]||r.percent>best[k].percent)best[k]=r});
+  const m={};
+  records.forEach(r=>{const p=m[r.player]||(m[r.player]={name:r.player,photo:"",pts:0,clears:0,prog:0});if(!p.photo&&r.photo)p.photo=r.photo});
+  Object.values(best).forEach(r=>{
+    const lv=levels.find(l=>l.id===r.levelId);if(!lv)return;
+    const p=m[r.player],full=pts(lv.rank);
+    {p.pts+=full*r.percent/100;p.prog++;(p.list||(p.list=[])).push({lv,r})}
+  });
+  const arr=Object.values(m).filter(p=>p.prog>0&&(!q||p.name.toLowerCase().includes(q))).sort((a,b)=>b.pts-a.pts);
+  if(!arr.length)box.appendChild(el("div","empty","아직 플레이어가 없습니다"));
+  arr.forEach((p,i)=>{
+    const row=el("div","row");
+    row.appendChild(el("div","rk","#"+(i+1)));
+    row.appendChild(avatar({player:p.name,photo:p.photo}));
+    const n=el("div","in");n.appendChild(el("div","nm",p.name));
+    n.appendChild(el("div","sb","프로그래스 "+p.prog+"개"));
+    row.appendChild(n);
+    const s=el("div","nm",p.pts.toFixed(2)+"점");s.style.color="var(--ac)";row.appendChild(s);
+    row.style.cursor="pointer";row.dataset.p=p.name;
+    row.onclick=()=>{const top=row.getBoundingClientRect().top;openP=openP===p.name?null:p.name;render();const nr=[...document.querySelectorAll("[data-p]")].find(e=>e.dataset.p===p.name);if(nr)scrollBy(0,nr.getBoundingClientRect().top-top)};
+    box.appendChild(row);
+    if(openP===p.name){
+      const d=el("div","panel");d.style.margin="4px 0 0";
+      p.list.sort((a,b)=>a.lv.rank-b.lv.rank).forEach(({lv,r})=>{
+        const rr=el("div");rr.style.cssText="display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--bd)";
+        rr.appendChild(thumbEl(lv));
+        const t=el("div","in");t.appendChild(el("div","nm","#"+lv.rank+" - "+lv.name));
+        t.appendChild(el("div","sb",(r.percent>=100?"100% (클리어)":r.percent+"%")+" · "+(pts(lv.rank)*r.percent/100).toFixed(2)+"점"));
+        rr.appendChild(t);
+        const u=safeUrl(r.video);
+        if(u){const v=el("a",null,"영상");v.href=u;v.target="_blank";v.rel="noopener";v.style.cssText="background:var(--ac);color:#fff;text-decoration:none;padding:6px 10px;border-radius:10px;font-size:13px";rr.appendChild(v)}
+        d.appendChild(rr);
+      });
+      box.appendChild(d);
+    }
+  });
+}
+function renderRecOld(){
+  const q=$("#q").value.trim().toLowerCase();
+  const box=$("#list");box.textContent="";
+  const arr=records.filter(r=>!q||((r.player||"")+" "+lname(r.levelId)).toLowerCase().includes(q)).sort((a,b)=>b.percent-a.percent||(a.t||0)-(b.t||0));
+  if(!arr.length){box.appendChild(el("div","empty",records.length?"검색 결과가 없습니다":"아직 등록된 기록이 없습니다"));}
+  arr.forEach((r,i)=>{
+    const row=el("div","row");
+    row.appendChild(el("div","rk","#"+(i+1)));
+    row.appendChild(avatar(r));
+    const n=el("div","in");
+    n.appendChild(el("div","nm",r.player));
+    n.appendChild(el("div","sb",lname(r.levelId)+" · "+(r.percent>=100?"클리어":r.percent+"%")+(r.note?" · "+r.note:"")));
+    row.appendChild(n);
+    const a=el("div","act");
+    const u=safeUrl(r.video);
+    if(u){const x=el("a",null,"영상");x.href=u;x.target="_blank";x.rel="noopener";a.appendChild(x)}
+    if(isAdmin){const e=el("button","g","수정");e.onclick=()=>{editId=r.id;panel();scrollTo(0,0)};a.appendChild(e)}
+    row.appendChild(a);box.appendChild(row);
+  });
+}
+function recPanel(p){
+  const cur=records.find(r=>r.id===editId)||{};
+  const h=el("div","panel");
+  h.appendChild(el("h2",null,editId?"기록 수정":"기록 추가"));
+  const g=el("div","g2");
+  const mk=(lb,node,full)=>{const w=el("div",full?"f":"");w.appendChild(el("label",null,lb));w.appendChild(node);g.appendChild(w)};
+  const sel=document.createElement("select");sel.style.cssText="width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)";
+  levels.forEach(l=>{const o=document.createElement("option");o.value=l.id;o.textContent="#"+l.rank+" "+l.name;sel.appendChild(o)});
+  if(cur.levelId)sel.value=cur.levelId;else if(presetLevel)sel.value=presetLevel;
+  const pl=document.createElement("input");pl.value=cur.player||"";
+  const pc=document.createElement("input");pc.value=cur.percent??"";pc.inputMode="numeric";
+  const ty=document.createElement("select");ty.style.cssText=sel.style.cssText;
+  [["clear","클리어 (100%)"],["progress","프로그래스"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;ty.appendChild(o)});
+  ty.value=cur.percent>=100?"clear":(cur.percent?"progress":"clear");
+  const sync=()=>{pc.disabled=ty.value==="clear";if(pc.disabled)pc.value="100"};ty.onchange=sync;sync();
+  const fi=document.createElement("input");fi.type="file";fi.accept="image/*";
+  const vi=document.createElement("input");vi.value=cur.video||"";
+  const nt=document.createElement("input");nt.value=cur.note||"";
+  mk("맵",sel,1);mk("플레이어 이름",pl,1);mk("종류",ty);mk("진행도 (%)",pc);mk("사진 (선택)"+(cur.photo?" · 현재 사진 있음, 새로 고르면 교체":""),fi,1);mk("영상 링크 (선택, https://)",vi,1);mk("메모 (선택)",nt,1);
+  h.appendChild(g);
+  const b=el("div","act");b.style.marginTop="10px";
+  const save=el("button",null,editId?"저장":"추가");
+  save.onclick=async()=>{
+    const player=pl.value.trim(),percent=ty.value==="clear"?100:parseInt(pc.value,10);
+    if(!sel.value)return alert2("먼저 맵을 추가하세요");
+    const lv0=levels.find(l=>l.id===sel.value);
+    if(ty.value==="progress"&&lv0&&lv0.minPercent&&percent<lv0.minPercent)return alert2("이 맵의 프로그래스 최소 진행도는 "+lv0.minPercent+"%예요");
+    if(!player||!(percent>=1&&percent<=100))return alert2("플레이어와 1~100 사이 진행도를 입력하세요");
+    const id=editId||"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    save.disabled=true;
+    try{
+      let photo=cur.photo||"";
+      if(fi.files[0]){
+        const as=await gmApi.use("assets");
+        if(!as)alert2("사진 업로드를 사용할 수 없어요 (편집자 권한 필요)");
+        else photo=(await as.upload(fi.files[0])).id;
+      }
+      if(!photo){const same=records.find(x=>x.player===player&&x.photo);if(same)photo=same.photo}
+      await db.doc("records/"+id).set({levelId:sel.value,player,percent,photo,video:vi.value.trim(),note:nt.value.trim(),t:cur.t||Date.now()});
+    }catch(e){alert2("저장 실패: "+(e.message||e))}
+    save.disabled=false;editId=null;panel();
+  };
+  b.appendChild(save);
+  if(editId){
+    const c=el("button","g","취소");c.onclick=()=>{editId=null;panel()};b.appendChild(c);
+    const d=el("button","d","삭제");let s=0;
+    d.onclick=async()=>{
+      if(!s){s=1;d.textContent="한 번 더 누르면 삭제";return}
+      try{await db.doc("records/"+editId).delete()}catch(e){alert2("삭제 실패")}
+      editId=null;panel();
+    };b.appendChild(d);
+  }
+  h.appendChild(b);p.appendChild(h);
+}
+$("#q").addEventListener("input",render);
+
+(async()=>{
+  db=dbImpl;isAdmin=ADM;
+  $("#adm").hidden=!isAdmin;
+  const ab=$("#admBtn"),eb=$("#expBtn");
+  ab.hidden=!(ADM||location.hash==="#admin");
+  ab.textContent=ADM?"관리자 끄기":"관리자 모드";
+  ab.onclick=()=>{try{localStorage.setItem("gm-admin",ADM?"0":"1")}catch(e){}location.reload()};
+  eb.hidden=!ADM;eb.onclick=exportSite;
+  db.collection("levels").onSnapshot(s=>{
+    levels=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.rank-b.rank);
+    if(tab==="levels")$("#status").textContent=levels.length+"개의 맵";
+    render();
+  });
+  db.collection("records").onSnapshot(s=>{
+    records=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(tab==="records")$("#status").textContent=records.length+"개의 기록";render();
+  });
+  db.doc("config/site").onSnapshot(s=>{
+    if(s.exists&&s.data().title){siteTitle=s.data().title;$("#title").textContent=siteTitle;document.title=siteTitle}
+  });
+  panel();
+})();
+</script>
+</body>
+</html>
